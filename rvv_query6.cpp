@@ -33,7 +33,7 @@ double compute_revenue_rvv(const float* price_data, const float* discount_data, 
     
     vfloat32m8_t v_revenue = __riscv_vfmul_vv_f32m8(v_price, v_discount, vl);
 
-    v_sum = __riscv_vfadd_vv_f32m8(v_sum, v_revenue, vl);
+    v_sum = __riscv_vfadd_vv_f32m8_tu(v_sum, v_sum, v_revenue, vl);
   }
   
   vfloat32m1_t v_reduced = __riscv_vfredusum_vs_f32m8_f32m1(

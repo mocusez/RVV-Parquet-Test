@@ -79,7 +79,7 @@ float sum_rvv(const float *data, size_t n, const char *name = "unknown") {
   for (; i < n; i += vl) {
     vl = __riscv_vsetvl_e32m8(n - i);
     vfloat32m8_t v_data = __riscv_vle32_v_f32m8(data + i, vl);
-    v_sum = __riscv_vfadd_vv_f32m8(v_sum, v_data, vl);
+    v_sum = __riscv_vfadd_vv_f32m8_tu(v_sum, v_sum, v_data, vl);
 
     // Occasionally print intermediate sum
     // if (i > 0 && i % 1000000 == 0) {
